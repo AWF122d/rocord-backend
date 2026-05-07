@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+
+<div class="account-wrapper">
+  <h2 class="title">Choose a Roblox account</h2>
+  <p class="subtitle">Select which Roblox identity you want to use with RoCord.</p>
+
+  <div class="account-grid">
+
+    <% accounts.forEach(acc => { %>
+      <form method="post" action="/auth/roblox/select" class="account-card glass-soft">
+        <input type="hidden" name="userId" value="<%= acc.userId %>" />
+        <img src="<%= acc.avatar %>" class="avatar" />
+        <span class="username"><%= acc.username %></span>
+        <button type="submit" class="btn-select">Use this account</button>
+      </form>
+    <% }) %>
+
+    <div class="account-card glass-soft add-card">
+      <a href="/auth/roblox/link" class="add-link">
+        <div class="circle-plus">
+          <span>+</span>
+        </div>
+        <span>Add an account</span>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<%- include('partials/footer') %>

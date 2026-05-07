@@ -1,0 +1,46 @@
+<% layout('layout') %>
+
+<section class="panel glass">
+  <h2>Your Groups & Domains</h2>
+  <p>Connect a Roblox group by providing its ID and bot access. Add custom domains for each group.</p>
+
+  <div class="group-grid">
+    <!-- Add new group / domain card -->
+    <div class="group-card add-card glass-soft">
+      <button id="btnAddGroup" class="add-button">
+        <span class="plus">+</span>
+        <span>Add new group / domain</span>
+      </button>
+    </div>
+
+    <!-- Existing groups -->
+    <div id="groupsContainer"></div>
+  </div>
+</section>
+
+<div id="groupModal" class="modal hidden">
+  <div class="modal-content glass">
+    <h3>Add / Edit Group</h3>
+    <form id="groupForm">
+      <label>Roblox Group ID</label>
+      <input type="text" name="robloxGroupId" required />
+
+      <label>Group Name</label>
+      <input type="text" name="name" required />
+
+      <label>Group Owner</label>
+      <input type="text" name="groupOwnerName" required />
+
+      <label>Group Image URL</label>
+      <input type="url" name="imageUrl" />
+
+      <label>Custom Domain (optional)</label>
+      <input type="text" name="customDomain" placeholder="example.yourdomain.com" />
+
+      <button type="submit" class="btn-primary">Save</button>
+      <button type="button" id="btnCloseModal" class="btn-secondary">Cancel</button>
+    </form>
+  </div>
+</div>
+
+<script src="/public/js/dashboard_groups.js"></script>
